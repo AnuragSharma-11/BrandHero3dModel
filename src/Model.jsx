@@ -7,6 +7,16 @@ const Model = forwardRef(function Model(props, ref) {
   const { scene } = useGLTF(MODEL_URL)
 
   useEffect(() => {
+    console.log('=== GLB scene tree ===')
+    scene.traverse((obj) => {
+      if (obj.isMesh) {
+        console.log('mesh:', obj.name, '— parent:', obj.parent?.name)
+      } else if (obj.isGroup || obj.isObject3D) {
+        if (obj.name) console.log('group:', obj.name)
+      }
+    })
+    console.log('======================')
+
     scene.traverse((obj) => {
       if (!obj.isMesh) return
       obj.castShadow = true
